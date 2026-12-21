@@ -52,25 +52,45 @@ if len(username) > 12 or len(password) > 48:
     return "Your input is too long!"
 ```
 
+Lalu, pada query `SELECT WHERE` statement dari SQL langsung dieksekusi mentah-mentah tanpa diberi pengaman berupa prepared statement.
+
+```python
+ query = (
+        f"SELECT * FROM users WHERE username='{username}' AND password='{password}';"
+    )
+```
+
 ## 5. Exploitation
+```python
+    if user[0] == "alpaca":
+        return f"Hello, alpaca! Here is your flag: {FLAG_1}"
+    elif user[0] == "reindeer":
+        return f"Hello, reindeer! Here is your flag: {FLAG_2}"
+    elif user[0] == "santa_claus_admin":
+        return f"Hello, santa_claus_admin! Here is your flag: {FLAG_3}"
+```
+
+Berdasarkan kode diatas perlu mengumpulkan 3 flag dari username yang berbeda dan menyusunnya, berikut langkah-langkahnya
 
 ### 5.1 alpaca login
 
-![](./images/Screenshot_2026-12-21_08-39-40.png)
+![8](./images/Screenshot_2026-12-21_08-39-40.png)
 
 Flag: Alpaca{M3rry_Xmas!_Th1s_
 
 ### 5.2 reindeer login
-![](./images/Screenshot_2026-12-21_11-44-30.png)
+![9](./images/Screenshot_2026-12-21_11-44-30.png)
 
 Flag: is_4_g1ft_fr0m_santa!_an
 
 ### 5.3 santa_claus_admin login
+Karena input username hanya menerima hingga 12 karakter, jika menggunakan payload SQL biasa akan ditolak sehingga perlu menggunakan SQL Union
 
-![](./images/Screenshot_2026-12-21_13-04-01.png)
+![10](./images/Screenshot_2026-12-21_13-04-01.png)
 
 Flag: d_Happy_N3w_Year_2026!!}
 
+### 5.4 Final
 Final flag: Alpaca{M3rry_Xmas!_Th1s_is_4_g1ft_fr0m_santa!_and_Happy_N3w_Year_2026!!}
 
 ![final](./images/Screenshot_2026-12-21_13-06-12.png)
