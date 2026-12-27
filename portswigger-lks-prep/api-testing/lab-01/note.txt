@@ -1,0 +1,1 @@
+ffuf -w /usr/share/wordlists/SecLists/Discovery/Web-Content/common.txt -u https://0a4e00680457c5a981a6675a0059001e.web-security-academy.net/FUZZ -H "Cookie: session=QM86XRmD2ptOCuMwJk90CTOGLIJd2rRJ" -t 10 -o api-dump.json -ac
